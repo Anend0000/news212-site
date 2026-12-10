@@ -8,7 +8,10 @@ interface Props {
 const { member } = Astro.props as Props;
 ---
 <article class="team card">
-  <img src={member.avatar} alt={member.name} loading="lazy" />
+  <div class="team__media">
+    <img src={member.avatar} alt={member.name} loading="lazy" />
+    <div class="team__media-overlay"></div>
+  </div>
   <div class="team__body">
     <span>{member.role}</span>
     <h3>{member.name}</h3>
@@ -20,14 +23,31 @@ const { member } = Astro.props as Props;
   .team {
     padding: 0;
     overflow: hidden;
+    min-height: 100%;
+  }
+
+  .team__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .team img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    height: 100%;
     object-fit: cover;
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transform: scale(1.001);
+    transition: transform 420ms ease;
+  }
+
+  .team__media-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 48%, rgba(8, 9, 11, 0.42) 100%),
+      radial-gradient(circle at top left, rgba(255, 140, 0, 0.18), transparent 40%);
+    pointer-events: none;
   }
 
   .team__body {
@@ -37,16 +57,29 @@ const { member } = Astro.props as Props;
   }
 
   .team__body span {
+    width: fit-content;
+    padding: 6px 10px;
+    border-radius: 999px;
     color: var(--accent-2);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
+  .team__body h3 {
+    margin: 0;
+  }
+
   .team__body p {
     margin: 0;
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.7;
+  }
+
+  .team:hover img {
+    transform: scale(1.04);
   }
 </style>
