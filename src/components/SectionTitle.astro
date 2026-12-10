@@ -1,0 +1,22 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, title, description, align = 'left' } = Astro.props as Props;
+---
+<div class:list={["section-head", align === 'center' && 'section-head--center']}>
+  {eyebrow && <span class="badge">{eyebrow}</span>}
+  <h2>{title}</h2>
+  {description && <p>{description}</p>}
+</div>
+
+<style>
+  .section-head--center {
+    justify-items: center;
+    text-align: center;
+  }
+</style>
