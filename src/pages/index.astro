@@ -22,11 +22,11 @@ import { site } from '@/data/site';
         <div class="hero-copy surface">
           <span class="badge">Медиа-школа нового поколения</span>
           <h1>
-            Пресс-центр, который выглядит как <span class="text-gradient">дорогой digital-бренд</span>
+            Пресс-центр, который выглядит как <span class="text-gradient">чистый Canva-макет</span>
           </h1>
           <p>
-            Фото, видео, тексты, дизайн и проекты для школы №212 — в единой визуальной системе,
-            без регистрации пользователей и без лишней бюрократии.
+            Школьный медиа-проект в тёплой палитре лого: светлый фон, оранжевые акценты,
+            крупная типографика и много воздуха. Без фотографий, без лишнего шума и без перегруза.
           </p>
 
           <div class="hero-actions">
@@ -34,7 +34,7 @@ import { site } from '@/data/site';
             <a class="button button--ghost" href="/about/">О проекте</a>
           </div>
 
-          <div class="hero-stats">
+          <div class="hero-stats surface">
             <div>
               <strong>5+</strong>
               <span>направлений</span>
@@ -53,25 +53,31 @@ import { site } from '@/data/site';
         <div class="hero-panel surface">
           <div class="hero-panel__top">
             <span class="mini-label">Сейчас в работе</span>
-            <h2>Единый стиль для всей школьной медиа-команды</h2>
+            <h2>Единый стиль для школьного медиа</h2>
             <p>
-              Тёмный фон, тёплый оранжево-золотой акцент, стекло, воздух и точная типографика под ваш логотип.
+              Не тёмный “digital-бренд”, а светлая редакционная система, которая хорошо
+              читается на телефоне и на большом экране.
             </p>
           </div>
 
-          <div class="hero-panel__frame">
-            <div class="hero-panel__spotlight"></div>
-            <div class="hero-panel__board">
-              <div class="hero-panel__chip">Редакция</div>
-              <div class="hero-panel__chip hero-panel__chip--alt">Фото / Видео / Дизайн</div>
-              <div class="hero-panel__card">
-                <span class="hero-panel__card-label">Live</span>
-                <strong>Новая заявка в команду</strong>
-                <p>Поток материалов, единый стиль и быстрый выпуск контента.</p>
-              </div>
-              <div class="hero-panel__ticker">
+          <div class="hero-panel__board">
+            <div class="hero-panel__logo-wrap">
+              <div class="hero-panel__logo-ring"></div>
+              <div class="hero-panel__logo-core"></div>
+            </div>
+
+            <div class="hero-panel__notes">
+              <div class="hero-panel__note">
                 <span></span>
-                <p>Школьное медиа, которое хочется листать</p>
+                <p>Тёплая палитра из логотипа</p>
+              </div>
+              <div class="hero-panel__note">
+                <span></span>
+                <p>Крупные поля и читаемая сетка</p>
+              </div>
+              <div class="hero-panel__note">
+                <span></span>
+                <p>Без фотографий и лишних блоков</p>
               </div>
             </div>
           </div>
@@ -84,24 +90,24 @@ import { site } from '@/data/site';
         <SectionTitle
           eyebrow="О пресс-центре"
           title="Что это за сайт"
-          description="Мы собрали пространство, где можно показать школу как живой медиа-проект, а не как набор разрозненных постов и кнопок."
+          description="Это не набор случайных блоков. Здесь всё должно читаться как единая аккуратная система: коротко, чисто и по делу."
         />
 
         <div class="grid grid-3">
           <article class="card feature-card">
             <span class="feature-card__eyebrow">Brand system</span>
             <h3>Единый бренд</h3>
-            <p>Вся подача держится на одной палитре, одной сетке и понятных повторяемых компонентах.</p>
+            <p>Одна палитра, одна логика, одна подача — сайт и публикации не спорят друг с другом.</p>
           </article>
           <article class="card feature-card">
-            <span class="feature-card__eyebrow">Telegram flow</span>
-            <h3>Без регистрации</h3>
-            <p>Заявка на вступление отправляется сразу в Telegram — без логинов, паролей и базы пользователей.</p>
+            <span class="feature-card__eyebrow">No noise</span>
+            <h3>Без перегруза</h3>
+            <p>Никаких фотографий, тяжёлых баннеров и пестроты. Только текст, форма и спокойная графика.</p>
           </article>
           <article class="card feature-card">
             <span class="feature-card__eyebrow">Scalable</span>
             <h3>Готов к росту</h3>
-            <p>Сайт легко расширять новыми страницами, разделами и контентом без переделки архитектуры.</p>
+            <p>Можно спокойно добавлять страницы, разделы и новости, не ломая визуальную систему.</p>
           </article>
         </div>
       </div>
@@ -112,7 +118,7 @@ import { site } from '@/data/site';
         <SectionTitle
           eyebrow="Направления"
           title="Что делает команда"
-          description="Каждое направление оформлено как отдельный блок и легко масштабируется под новые задачи."
+          description="Каждое направление оформлено как лёгкая карточка с простой визуальной меткой."
         />
         <div class="grid grid-3">
           {directions.slice(0, 6).map((direction) => <DirectionCard direction={direction} />)}
@@ -125,7 +131,7 @@ import { site } from '@/data/site';
         <SectionTitle
           eyebrow="Новости"
           title="Последние материалы"
-          description="Небольшая редакционная лента: всё самое важное, красиво разложенное по карточкам."
+          description="Редакционная лента, где визуал не мешает тексту."
         />
         <div class="grid grid-3 news-grid">
           {featuredNews.map((post) => <NewsCard post={post} />)}
@@ -141,7 +147,7 @@ import { site } from '@/data/site';
         <SectionTitle
           eyebrow="Проекты"
           title="Что уже можно показать"
-          description="Портфолио и проекты работают как витрина: они сразу объясняют, чем занимается пресс-центр."
+          description="Проекты работают как витрина: они показывают, чем живёт пресс-центр и какие форматы у него уже есть."
         />
         <div class="grid grid-4">
           {projects.map((project) => <ProjectCard project={project} />)}
@@ -154,7 +160,7 @@ import { site } from '@/data/site';
         <SectionTitle
           eyebrow="Команда"
           title="Кто делает контент"
-          description="Без перегруза, но с понятными ролями: у каждого в команде есть своя зона ответственности."
+          description="У каждого своя зона ответственности, но визуально всё собирается в одну спокойную систему."
         />
         <div class="grid grid-3">
           {team.map((member) => <TeamCard member={member} />)}
@@ -197,8 +203,8 @@ import { site } from '@/data/site';
     gap: 20px;
     min-height: 720px;
     background:
-      radial-gradient(circle at top right, rgba(255, 140, 0, 0.16), transparent 28%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.025));
+      radial-gradient(circle at top right, rgba(239, 123, 18, 0.14), transparent 26%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 248, 239, 0.96));
   }
 
   .hero h1 {
@@ -232,8 +238,8 @@ import { site } from '@/data/site';
     padding: 20px;
     border-radius: 26px;
     margin-top: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(146, 118, 82, 0.1);
+    background: rgba(255, 255, 255, 0.82);
   }
 
   .hero-stats div {
@@ -258,12 +264,12 @@ import { site } from '@/data/site';
 
   .hero-panel {
     display: grid;
+    gap: 28px;
     align-content: space-between;
     min-height: 720px;
     background:
-      radial-gradient(circle at top right, rgba(255, 140, 0, 0.16), transparent 30%),
-      radial-gradient(circle at left bottom, rgba(255, 215, 0, 0.08), transparent 24%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03));
+      radial-gradient(circle at top right, rgba(239, 123, 18, 0.12), transparent 30%),
+      rgba(255, 255, 255, 0.78);
   }
 
   .hero-panel__top {
@@ -274,10 +280,9 @@ import { site } from '@/data/site';
   .hero-panel__top h2 {
     margin: 0;
     font-family: var(--font-head);
-    font-size: clamp(28px, 4vw, 50px);
-    line-height: 1.04;
-    letter-spacing: -0.05em;
-    max-width: 12ch;
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
   }
 
   .hero-panel__top p {
@@ -286,142 +291,97 @@ import { site } from '@/data/site';
     line-height: 1.75;
   }
 
-  .hero-panel__frame {
-    position: relative;
-    padding-top: 16px;
-  }
-
-  .hero-panel__spotlight {
-    position: absolute;
-    inset: 10% 14% 14% 12%;
-    background: radial-gradient(circle, rgba(255, 211, 77, 0.18), rgba(255, 140, 0, 0.06) 38%, transparent 70%);
-    filter: blur(22px);
-    border-radius: 50%;
-    opacity: 0.95;
-  }
-
   .hero-panel__board {
-    position: relative;
     display: grid;
-    gap: 14px;
-    padding: 22px;
-    border-radius: 30px;
+    gap: 20px;
+    align-items: center;
+    justify-items: center;
+    min-height: 380px;
+    padding: 20px;
+    border-radius: 32px;
+    border: 1px solid rgba(239, 123, 18, 0.12);
     background:
-      linear-gradient(180deg, rgba(10, 10, 12, 0.5), rgba(10, 10, 12, 0.7)),
-      rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 24px 68px rgba(0, 0, 0, 0.28);
-    overflow: hidden;
+      linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 247, 236, 0.95));
   }
 
-  .hero-panel__board::before {
-    content: '';
+  .hero-panel__logo-wrap {
+    position: relative;
+    width: min(320px, 70vw);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero-panel__logo-ring,
+  .hero-panel__logo-core {
     position: absolute;
-    inset: 0;
+    border-radius: 50%;
+  }
+
+  .hero-panel__logo-ring {
+    inset: 10%;
+    border: 10px solid rgba(239, 123, 18, 0.7);
+    background: rgba(255, 250, 243, 0.7);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+  }
+
+  .hero-panel__logo-core {
+    inset: 24%;
     background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 24%),
-      radial-gradient(circle at top left, rgba(255, 140, 0, 0.16), transparent 38%);
-    pointer-events: none;
+      radial-gradient(circle at 38% 35%, rgba(255, 255, 255, 0.48), transparent 18%),
+      conic-gradient(from 35deg, #f08913, #ffcc33, #f08913, #ffd34d, #f08913);
+    box-shadow: inset 0 0 0 8px rgba(255, 250, 243, 0.82);
   }
 
-  .hero-panel__chip {
-    position: relative;
-    width: fit-content;
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: #111;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: 0 12px 28px rgba(255, 140, 0, 0.2);
-  }
-
-  .hero-panel__chip--alt {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: none;
-  }
-
-  .hero-panel__card {
-    position: relative;
-    padding: 24px;
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    backdrop-filter: blur(12px);
+  .hero-panel__notes {
     display: grid;
-    gap: 10px;
+    gap: 12px;
+    width: 100%;
   }
 
-  .hero-panel__card-label {
-    width: fit-content;
-    padding: 6px 10px;
-    border-radius: 999px;
-    background: rgba(255, 211, 77, 0.12);
-    border: 1px solid rgba(255, 211, 77, 0.2);
-    color: var(--accent-2);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  .hero-panel__card strong {
-    font-family: var(--font-head);
-    font-size: 20px;
-    line-height: 1.18;
-  }
-
-  .hero-panel__card p {
-    margin: 0;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  .hero-panel__ticker {
-    position: relative;
+  .hero-panel__note {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 4px;
-    color: #fff;
-    font-weight: 700;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(146, 118, 82, 0.1);
   }
 
-  .hero-panel__ticker span {
-    width: 12px;
-    height: 12px;
+  .hero-panel__note span {
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: 0 0 18px rgba(255, 211, 77, 0.65);
+    box-shadow: 0 0 16px rgba(239, 123, 18, 0.25);
     flex: 0 0 auto;
   }
 
+  .hero-panel__note p {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+  }
+
   .feature-card {
+    display: grid;
+    gap: 12px;
     min-height: 100%;
   }
 
   .feature-card__eyebrow {
-    display: inline-flex;
-    margin-bottom: 14px;
-    color: var(--accent-2);
+    color: var(--accent);
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.1em;
     text-transform: uppercase;
-  }
-
-  .news-grid :global(.news-card) {
-    min-height: 100%;
+    letter-spacing: 0.12em;
   }
 
   .section-more {
     display: flex;
     justify-content: center;
-    margin-top: 22px;
+    margin-top: 20px;
   }
 
   .cta {
@@ -429,25 +389,23 @@ import { site } from '@/data/site';
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    padding: 30px;
+    padding: 28px;
     border-radius: var(--radius-2xl);
   }
 
   .cta h2 {
     margin: 10px 0 8px;
     font-family: var(--font-head);
-    font-size: clamp(28px, 4vw, 46px);
-    line-height: 1.04;
-    letter-spacing: -0.05em;
+    font-size: clamp(28px, 4vw, 44px);
   }
 
   .cta p {
     margin: 0;
     color: var(--muted);
-    line-height: 1.7;
+    line-height: 1.75;
   }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 980px) {
     .hero-grid,
     .cta {
       grid-template-columns: 1fr;
@@ -457,25 +415,6 @@ import { site } from '@/data/site';
     .hero-copy,
     .hero-panel {
       min-height: auto;
-    }
-  }
-
-  @media (max-width: 720px) {
-    .hero h1 {
-      max-width: 100%;
-    }
-
-    .hero-stats {
-      grid-template-columns: 1fr;
-    }
-
-    .hero-panel__board {
-      padding: 18px;
-      border-radius: 24px;
-    }
-
-    .hero-panel__card {
-      padding: 20px;
     }
   }
 </style>
