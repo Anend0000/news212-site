@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import { site } from '@/data/site';
+---
+
+<BaseLayout title="Контакты" description="Контакты пресс-центра и ссылки на основные площадки.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Контакты"
+          title="Как связаться"
+          description="Основной способ связи — через форму вступления. Здесь можно оставить адреса и площадки проекта."
+        />
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Школа</h3>
+            <p>{site.address}</p>
+          </article>
+          <article class="card">
+            <h3>Почта</h3>
+            <p>{site.email}</p>
+          </article>
+          <article class="card">
+            <h3>Telegram</h3>
+            <p>{site.telegram}</p>
+          </article>
+          <article class="card">
+            <h3>Вступление</h3>
+            <p>Перейди в раздел заявки и отправь форму без регистрации.</p>
+            <a class="button button--ghost" href="/join/">Подать заявку</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
