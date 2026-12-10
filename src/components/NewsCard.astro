@@ -1,0 +1,78 @@
+---
+import type { NewsPost } from '@/data/news';
+
+interface Props {
+  post: NewsPost;
+}
+
+const { post } = Astro.props as Props;
+---
+<article class="news-card card">
+  <a href={`/news/${post.slug}/`} class="news-card__link">
+    <img src={post.image} alt={post.title} loading="lazy" />
+    <div class="news-card__body">
+      <div class="news-card__meta">
+        <span>{post.category}</span>
+        <time datetime={post.date}>{new Date(post.date).toLocaleDateString('ru-RU')}</time>
+      </div>
+      <h3>{post.title}</h3>
+      <p>{post.excerpt}</p>
+      <span class="news-card__cta">Читать материал →</span>
+    </div>
+  </a>
+</article>
+
+<style>
+  .news-card {
+    padding: 0;
+  }
+
+  .news-card__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .news-card__link img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .news-card__body {
+    display: grid;
+    gap: 12px;
+    padding: 22px;
+  }
+
+  .news-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .news-card h3 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .news-card p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .news-card__cta {
+    color: var(--accent-2);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+</style>
