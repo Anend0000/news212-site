@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import TeamCard from '@/components/TeamCard.astro';
+import { team } from '@/data/team';
+---
+<BaseLayout title="Команда" description="Команда пресс-центра школы 212">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Команда"
+          title="Кто делает проект"
+          description="У каждого своя роль: руководитель, фотографы, журналисты, дизайнеры и видеографы."
+        />
+        <div class="grid grid-3">
+          {team.map((member) => <TeamCard member={member} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
