@@ -6,11 +6,18 @@ interface Props {
 }
 
 const { member } = Astro.props as Props;
+const initials = member.name
+  .split(' ')
+  .map((part) => part[0])
+  .join('')
+  .slice(0, 2)
+  .toUpperCase();
 ---
 <article class="team card">
   <div class="team__media">
-    <img src={member.avatar} alt={member.name} loading="lazy" />
-    <div class="team__media-overlay"></div>
+    <div class="team__avatar">{initials}</div>
+    <div class="team__media-ring"></div>
+    <div class="team__media-corner"></div>
   </div>
   <div class="team__body">
     <span>{member.role}</span>
@@ -28,26 +35,52 @@ const { member } = Astro.props as Props;
 
   .team__media {
     position: relative;
-    overflow: hidden;
-    aspect-ratio: 1 / 1;
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  .team img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.001);
-    transition: transform 420ms ease;
-  }
-
-  .team__media-overlay {
-    position: absolute;
-    inset: 0;
+    display: grid;
+    place-items: center;
+    min-height: 190px;
     background:
-      linear-gradient(180deg, transparent 48%, rgba(8, 9, 11, 0.42) 100%),
-      radial-gradient(circle at top left, rgba(255, 140, 0, 0.18), transparent 40%);
-    pointer-events: none;
+      radial-gradient(circle at 20% 20%, rgba(239, 123, 18, 0.18), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(255, 180, 63, 0.14), transparent 26%),
+      linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 244, 228, 0.92));
+    border-bottom: 1px solid rgba(146, 118, 82, 0.1);
+    overflow: hidden;
+  }
+
+  .team__avatar {
+    position: relative;
+    z-index: 2;
+    width: 86px;
+    height: 86px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 18px 38px rgba(239, 123, 18, 0.18);
+  }
+
+  .team__media-ring {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 1px solid rgba(239, 123, 18, 0.14);
+  }
+
+  .team__media-corner {
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 32px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.08));
+    border: 1px solid rgba(239, 123, 18, 0.1);
+    transform: rotate(15deg);
   }
 
   .team__body {
@@ -60,9 +93,9 @@ const { member } = Astro.props as Props;
     width: fit-content;
     padding: 6px 10px;
     border-radius: 999px;
-    color: var(--accent-2);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--accent);
+    background: rgba(239, 123, 18, 0.08);
+    border: 1px solid rgba(239, 123, 18, 0.12);
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -77,9 +110,5 @@ const { member } = Astro.props as Props;
     margin: 0;
     color: var(--muted);
     line-height: 1.7;
-  }
-
-  .team:hover img {
-    transform: scale(1.04);
   }
 </style>
