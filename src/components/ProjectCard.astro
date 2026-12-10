@@ -1,0 +1,54 @@
+---
+import type { Project } from '@/data/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props as Props;
+---
+<article class="project card">
+  <div class="project__head">
+    <span>{project.year}</span>
+    <h3>{project.title}</h3>
+  </div>
+  <p>{project.description}</p>
+  <div class="project__tags">
+    {project.tags.map((tag) => <span>{tag}</span>)}
+  </div>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    gap: 14px;
+  }
+
+  .project__head {
+    display: grid;
+    gap: 8px;
+  }
+
+  .project__head span {
+    color: var(--accent-2);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .project__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .project__tags span {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    font-size: 12px;
+  }
+</style>
