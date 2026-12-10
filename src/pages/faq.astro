@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout title="FAQ" description="Частые вопросы о пресс-центре и подаче заявки.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <SectionTitle
+          eyebrow="FAQ"
+          title="Частые вопросы"
+          description="Собрал короткие ответы на то, что обычно спрашивают перед вступлением."
+        />
+
+        <div class="faq-list">
+          <details class="card">
+            <summary>Нужно ли регистрироваться на сайте?</summary>
+            <p>Нет. Мы специально убрали регистрацию, чтобы не усложнять вход в команду.</p>
+          </details>
+          <details class="card">
+            <summary>Куда попадает заявка?</summary>
+            <p>Заявка отправляется в Telegram, чтобы ты увидел её сразу без лишних сервисов.</p>
+          </details>
+          <details class="card">
+            <summary>Можно ли потом добавить новости?</summary>
+            <p>Да. Структура сайта уже готова под новости, а страницы легко расширяются.</p>
+          </details>
+          <details class="card">
+            <summary>Можно ли поменять оформление?</summary>
+            <p>Да. Палитра, шрифты и карточки вынесены в общую систему стилей.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 900px; }
+  .faq-list { display: grid; gap: 14px; }
+  summary { cursor: pointer; font-weight: 800; font-size: 18px; }
+  details p { margin: 12px 0 0; color: var(--muted); line-height: 1.75; }
+</style>
