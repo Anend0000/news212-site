@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout title="Документы" description="Важные документы и полезные файлы пресс-центра.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <SectionTitle
+          eyebrow="Документы"
+          title="Файлы и материалы"
+          description="Здесь удобно хранить регламенты, памятки, согласия и всё, что нужно команде."
+        />
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Памятка для команды</h3>
+            <p>Краткие правила съёмки, публикации и работы с материалами.</p>
+          </article>
+          <article class="card">
+            <h3>Согласие на съёмку</h3>
+            <p>Шаблон для оформления работы с фото- и видеоматериалами.</p>
+          </article>
+          <article class="card">
+            <h3>Редакционный стиль</h3>
+            <p>Короткое описание визуального и текстового стандарта для публикаций.</p>
+          </article>
+          <article class="card">
+            <h3>Архив файлов</h3>
+            <p>Сюда можно добавить ссылки на облако, папки и полезные материалы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 1000px; }
+</style>
