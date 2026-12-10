@@ -9,10 +9,13 @@ const { post } = Astro.props as Props;
 ---
 <article class="news-card card">
   <a href={`/news/${post.slug}/`} class="news-card__link">
-    <img src={post.image} alt={post.title} loading="lazy" />
+    <div class="news-card__media">
+      <img src={post.image} alt={post.title} loading="lazy" />
+      <div class="news-card__overlay"></div>
+    </div>
     <div class="news-card__body">
       <div class="news-card__meta">
-        <span>{post.category}</span>
+        <span class="news-card__category">{post.category}</span>
         <time datetime={post.date}>{new Date(post.date).toLocaleDateString('ru-RU')}</time>
       </div>
       <h3>{post.title}</h3>
@@ -25,6 +28,7 @@ const { post } = Astro.props as Props;
 <style>
   .news-card {
     padding: 0;
+    overflow: hidden;
   }
 
   .news-card__link {
@@ -33,12 +37,28 @@ const { post } = Astro.props as Props;
     height: 100%;
   }
 
-  .news-card__link img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  .news-card__media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
     background: rgba(255, 255, 255, 0.03);
+  }
+
+  .news-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.001);
+    transition: transform 420ms ease;
+  }
+
+  .news-card__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, transparent 36%, rgba(8, 9, 11, 0.24) 100%),
+      radial-gradient(circle at top left, rgba(255, 140, 0, 0.22), transparent 42%);
+    pointer-events: none;
   }
 
   .news-card__body {
@@ -49,30 +69,44 @@ const { post } = Astro.props as Props;
 
   .news-card__meta {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
-    color: var(--muted);
+    color: var(--muted-2);
     font-size: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
+  }
+
+  .news-card__category {
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: var(--accent-2);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
   .news-card h3 {
     margin: 0;
     font-family: var(--font-head);
-    font-size: 20px;
-    line-height: 1.2;
+    font-size: 22px;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
   }
 
   .news-card p {
     margin: 0;
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.7;
   }
 
   .news-card__cta {
     color: var(--accent-2);
     font-weight: 800;
     letter-spacing: 0.02em;
+  }
+
+  .news-card:hover .news-card__media img {
+    transform: scale(1.04);
   }
 </style>
