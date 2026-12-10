@@ -12,8 +12,12 @@ import { site } from '@/data/site';
         </div>
       </div>
       <p class="footer-desc">
-        Современный школьный пресс-центр: фото, видео, тексты, дизайн и проекты.
+        Современный школьный пресс-центр: фото, видео, тексты, дизайн и проекты в едином визуальном языке.
       </p>
+      <div class="footer-chip">
+        <span class="footer-chip__dot"></span>
+        <span>pressa21.2bd.net</span>
+      </div>
     </div>
 
     <div class="footer-col">
@@ -27,7 +31,7 @@ import { site } from '@/data/site';
     <div class="footer-col">
       <h3>Документы</h3>
       <a href="/privacy/">Политика</a>
-      <a href="/terms/">Соглашение</a>
+      <a href="/rules/">Правила</a>
       <a href="/faq/">FAQ</a>
       <a href="/contacts/">Контакты</a>
     </div>
@@ -53,10 +57,14 @@ import { site } from '@/data/site';
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: 1.7fr repeat(3, 1fr);
     gap: 18px;
-    padding: 28px;
-    border-radius: var(--radius-xl);
+    padding: 30px;
+    border-radius: var(--radius-2xl);
+  }
+
+  .footer-grid::before {
+    border-radius: inherit;
   }
 
   .footer-brand__top {
@@ -69,14 +77,14 @@ import { site } from '@/data/site';
   .footer-mark {
     display: inline-grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     color: #111;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
     font-family: var(--font-head);
     font-weight: 800;
-    box-shadow: 0 14px 36px rgba(255, 140, 0, 0.25);
+    box-shadow: 0 18px 44px rgba(255, 140, 0, 0.28);
   }
 
   .footer-brand strong,
@@ -85,11 +93,43 @@ import { site } from '@/data/site';
     margin: 0;
   }
 
+  .footer-brand strong {
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+
   .footer-brand p,
   .footer-desc {
     margin: 0;
     color: var(--muted);
-    line-height: 1.65;
+    line-height: 1.7;
+  }
+
+  .footer-desc {
+    max-width: 42ch;
+  }
+
+  .footer-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+
+  .footer-chip__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 16px rgba(255, 211, 77, 0.55);
   }
 
   .footer-col {
@@ -99,25 +139,27 @@ import { site } from '@/data/site';
   }
 
   .footer-col h3 {
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-size: 18px;
   }
 
   .footer-col a {
     color: var(--muted);
     width: fit-content;
+    transition: color 160ms ease, transform 160ms ease;
   }
 
   .footer-col a:hover {
     color: #fff;
+    transform: translateX(3px);
   }
 
   .footer-bottom {
     display: flex;
     justify-content: space-between;
     gap: 16px;
-    padding-top: 16px;
-    color: var(--muted);
+    padding-top: 18px;
+    color: var(--muted-2);
     font-size: 14px;
   }
 
@@ -135,6 +177,7 @@ import { site } from '@/data/site';
     .footer-grid {
       grid-template-columns: 1fr;
       padding: 22px;
+      border-radius: 28px;
     }
 
     .footer-bottom {
