@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import { gallery } from '@/data/gallery';
+---
+
+<BaseLayout title="Галерея" description="Фотоархив и визуальные подборки пресс-центра.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Галерея"
+          title="Фотоархив"
+          description="Здесь можно показывать лучшие съёмки, подборки и визуальные отчёты по событиям."
+        />
+
+        <div class="grid gallery-grid">
+          {gallery.map((item) => (
+            <article class="card gallery-card">
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-card {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .gallery-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-card div {
+    padding: 20px;
+  }
+
+  .gallery-card p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
