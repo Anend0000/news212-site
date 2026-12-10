@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import NewsCard from '@/components/NewsCard.astro';
+import { news, newsCategories } from '@/data/news';
+---
+<BaseLayout title="Новости" description="Лента материалов пресс-центра школы 212">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Новости"
+          title="Редакционная лента"
+          description="Публикации, фотоистории и события школы в одном месте, без визуального шума и дублей."
+        />
+
+        <div class="filters surface">
+          {newsCategories.map((category) => <span>{category}</span>)}
+        </div>
+
+        <div class="grid grid-3">
+          {news.map((post) => <NewsCard post={post} />)}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 22px;
+    margin-bottom: 20px;
+  }
+
+  .filters span {
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>
