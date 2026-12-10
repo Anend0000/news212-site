@@ -1,35 +1,33 @@
 :root {
-  color-scheme: dark;
-  --bg: #070709;
-  --bg-2: #0d0d12;
-  --bg-3: #14141b;
-  --panel: rgba(255, 255, 255, 0.045);
-  --panel-strong: rgba(255, 255, 255, 0.08);
-  --panel-soft: rgba(255, 255, 255, 0.03);
-  --text: #f7f7f8;
-  --muted: #b1b1bc;
-  --muted-2: #8a8a98;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.14);
-  --accent: #ff8c00;
-  --accent-2: #ffd34d;
-  --accent-3: #ffcc00;
-  --shadow: 0 32px 90px rgba(0, 0, 0, 0.46);
-  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.28);
-  --shadow-glow: 0 18px 60px rgba(255, 140, 0, 0.12);
+  color-scheme: light;
+  --bg: #fbf6ef;
+  --bg-2: #f3eadf;
+  --bg-3: #fffaf4;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-strong: rgba(255, 255, 255, 1);
+  --panel-soft: rgba(255, 248, 239, 0.88);
+  --text: #2f241b;
+  --muted: #75685b;
+  --muted-2: #948474;
+  --line: rgba(146, 118, 82, 0.14);
+  --line-strong: rgba(146, 118, 82, 0.22);
+  --accent: #ef7b12;
+  --accent-2: #ffb23f;
+  --accent-3: #ffdca1;
+  --shadow: 0 24px 72px rgba(97, 64, 23, 0.12);
+  --shadow-soft: 0 14px 42px rgba(97, 64, 23, 0.08);
+  --shadow-glow: 0 14px 44px rgba(239, 123, 18, 0.12);
   --radius-2xl: 40px;
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 18px;
   --radius-sm: 14px;
   --container: 1240px;
-  --font-head: 'Unbounded', system-ui, sans-serif;
-  --font-body: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-head: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -39,10 +37,10 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 8% 0%, rgba(255, 140, 0, 0.16), transparent 24%),
-    radial-gradient(circle at 92% 0%, rgba(255, 211, 77, 0.08), transparent 22%),
-    radial-gradient(circle at 100% 100%, rgba(255, 140, 0, 0.09), transparent 26%),
-    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 48%, #08080a 100%);
+    radial-gradient(circle at 10% 0%, rgba(239, 123, 18, 0.12), transparent 24%),
+    radial-gradient(circle at 90% 0%, rgba(255, 180, 63, 0.18), transparent 22%),
+    radial-gradient(circle at 100% 100%, rgba(239, 123, 18, 0.1), transparent 26%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 42%, #f8f1e6 100%);
   color: var(--text);
   font-family: var(--font-body);
   text-rendering: optimizeLegibility;
@@ -57,8 +55,8 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 24%),
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 20%);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, transparent 24%),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.65), transparent 18%);
   pointer-events: none;
   z-index: -2;
 }
@@ -69,34 +67,21 @@ body::after {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.4;
+  opacity: 0.35;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 78%);
+    linear-gradient(rgba(154, 123, 88, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 123, 88, 0.08) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.76), transparent 82%);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; }
 
 ::selection {
-  background: rgba(255, 211, 77, 0.28);
-  color: #fff;
+  background: rgba(239, 123, 18, 0.18);
+  color: #2a1d13;
 }
 
 .container {
@@ -107,14 +92,13 @@ textarea {
 .surface {
   position: relative;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
-    rgba(255, 255, 255, 0.03);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 250, 243, 0.92));
   border: 1px solid var(--line);
-  border-top-color: rgba(255, 255, 255, 0.14);
-  border-left-color: rgba(255, 255, 255, 0.12);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  border-top-color: rgba(255, 255, 255, 0.92);
+  border-left-color: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .surface::before {
@@ -123,8 +107,8 @@ textarea {
   inset: 1px;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), transparent 28%);
-  opacity: 0.55;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), transparent 34%);
+  opacity: 0.8;
 }
 
 .badge {
@@ -132,21 +116,19 @@ textarea {
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 8px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--accent-2);
+  border: 1px solid rgba(239, 123, 18, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  box-shadow: 0 0 0 1px rgba(255, 140, 0, 0.06) inset;
+  box-shadow: 0 0 0 1px rgba(239, 123, 18, 0.03) inset;
 }
 
-.section {
-  padding: 96px 0;
-}
+.section { padding: 96px 0; }
 
 .section-head {
   display: grid;
@@ -158,17 +140,12 @@ textarea {
 .section-head h2 {
   margin: 0;
   font-family: var(--font-head);
-  line-height: 1.02;
+  line-height: 0.98;
   letter-spacing: -0.045em;
 }
 
-.section-head h1 {
-  font-size: clamp(42px, 6vw, 82px);
-}
-
-.section-head h2 {
-  font-size: clamp(30px, 4vw, 56px);
-}
+.section-head h1 { font-size: clamp(42px, 6vw, 82px); }
+.section-head h2 { font-size: clamp(30px, 4vw, 56px); }
 
 .section-head p {
   margin: 0;
@@ -178,11 +155,7 @@ textarea {
   font-size: 17px;
 }
 
-.grid {
-  display: grid;
-  gap: 18px;
-}
-
+.grid { display: grid; gap: 18px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -191,10 +164,9 @@ textarea {
   position: relative;
   padding: 26px;
   border-radius: var(--radius-xl);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(146, 118, 82, 0.12);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
-    rgba(255, 255, 255, 0.03);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 250, 243, 0.92));
   box-shadow: var(--shadow-soft);
   overflow: hidden;
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
@@ -205,8 +177,8 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at top left, rgba(255, 140, 0, 0.13), transparent 38%),
-    radial-gradient(circle at bottom right, rgba(255, 211, 77, 0.07), transparent 36%);
+    radial-gradient(circle at top left, rgba(239, 123, 18, 0.1), transparent 38%),
+    radial-gradient(circle at bottom right, rgba(255, 180, 63, 0.08), transparent 36%);
   pointer-events: none;
 }
 
@@ -216,13 +188,13 @@ textarea {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 28%);
-  opacity: 0.7;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.7), transparent 26%);
+  opacity: 0.8;
 }
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: rgba(255, 211, 77, 0.22);
+  border-color: rgba(239, 123, 18, 0.22);
   box-shadow: var(--shadow), var(--shadow-glow);
 }
 
@@ -253,34 +225,26 @@ textarea {
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease, opacity 180ms ease;
   will-change: transform;
 }
-
-.button:hover {
-  transform: translateY(-2px);
-}
-
-.button:active {
-  transform: translateY(0);
-}
+.button:hover { transform: translateY(-2px); }
+.button:active { transform: translateY(0); }
 
 .button--primary {
-  color: #111;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2) 62%, #fff2b5 100%);
-  box-shadow: 0 18px 40px rgba(255, 140, 0, 0.22);
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2) 62%, #ffdca1 100%);
+  box-shadow: 0 18px 40px rgba(239, 123, 18, 0.22);
 }
 
-.button--primary:hover {
-  box-shadow: 0 24px 56px rgba(255, 140, 0, 0.28);
-}
+.button--primary:hover { box-shadow: 0 24px 56px rgba(239, 123, 18, 0.28); }
 
 .button--ghost {
-  background: rgba(255, 255, 255, 0.045);
-  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  border-color: rgba(146, 118, 82, 0.14);
   color: var(--text);
 }
 
 .button--ghost:hover {
-  border-color: rgba(255, 211, 77, 0.22);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(239, 123, 18, 0.22);
+  background: rgba(255, 255, 255, 0.94);
 }
 
 .focus-ring:focus-visible,
@@ -289,7 +253,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(255, 211, 77, 0.5);
+  outline: 3px solid rgba(239, 123, 18, 0.38);
   outline-offset: 3px;
 }
 
@@ -300,14 +264,14 @@ textarea:focus-visible {
   min-width: 24px;
   padding: 4px 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(146, 118, 82, 0.12);
   color: var(--muted);
   font-size: 12px;
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #fff, rgba(255, 211, 77, 0.92), #fff);
+  background: linear-gradient(90deg, #2f241b, var(--accent), var(--accent-2));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -328,8 +292,8 @@ textarea:focus-visible {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: var(--accent-2);
-  box-shadow: 0 0 14px rgba(255, 211, 77, 0.8);
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(239, 123, 18, 0.5);
 }
 
 @media (max-width: 1120px) {
