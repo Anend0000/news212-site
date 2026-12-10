@@ -1,0 +1,144 @@
+---
+import { site } from '@/data/site';
+---
+<footer class="site-footer">
+  <div class="container footer-grid surface">
+    <div class="footer-brand">
+      <div class="footer-brand__top">
+        <span class="footer-mark">212</span>
+        <div>
+          <strong>{site.shortName}</strong>
+          <p>{site.school}</p>
+        </div>
+      </div>
+      <p class="footer-desc">
+        Современный школьный пресс-центр: фото, видео, тексты, дизайн и проекты.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3>Навигация</h3>
+      <a href="/about/">О пресс-центре</a>
+      <a href="/team/">Команда</a>
+      <a href="/news/">Новости</a>
+      <a href="/join/">Вступить</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Документы</h3>
+      <a href="/privacy/">Политика</a>
+      <a href="/terms/">Соглашение</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contacts/">Контакты</a>
+    </div>
+
+    <div class="footer-col">
+      <h3>Соцсети</h3>
+      <a href={site.social.telegram} target="_blank" rel="noreferrer">Telegram</a>
+      <a href={site.social.vk} target="_blank" rel="noreferrer">VK</a>
+      <a href={site.social.youtube} target="_blank" rel="noreferrer">YouTube</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {site.year} {site.school}. Все права защищены.</p>
+    <p>{site.domain}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: 0 0 36px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 18px;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+  }
+
+  .footer-brand__top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .footer-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    color: #111;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-family: var(--font-head);
+    font-weight: 800;
+    box-shadow: 0 14px 36px rgba(255, 140, 0, 0.25);
+  }
+
+  .footer-brand strong,
+  .footer-col h3 {
+    font-family: var(--font-head);
+    margin: 0;
+  }
+
+  .footer-brand p,
+  .footer-desc {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  .footer-col a {
+    color: var(--muted);
+    width: fit-content;
+  }
+
+  .footer-col a:hover {
+    color: #fff;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 980px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      padding: 22px;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+    }
+  }
+</style>
