@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import { site } from '@/data/site';
+---
+<BaseLayout title="О пресс-центре" description={site.description}>
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="О пресс-центре"
+          title="Что делает команда"
+          description="Это не школьная страница-заглушка, а полноценный медиа-проект с понятной логикой и визуальным языком."
+        />
+
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Наша идея</h3>
+            <p>
+              Показать школьную жизнь через медиа: быстро, аккуратно, красиво и без лишних потоков разных стилей.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Наш подход</h3>
+            <p>
+              Один визуальный язык для сайта, карточек, анонсов, фотоисторий и заявок на вступление.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Как мы работаем</h3>
+            <p>
+              Съёмка, редактура, оформление, публикация и архивирование материалов по общему плану.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Почему это удобно</h3>
+            <p>
+              Проект легко масштабируется и не зависит от конструктора, который может внезапно сломать контент.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
