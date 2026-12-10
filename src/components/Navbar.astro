@@ -6,12 +6,8 @@ const currentPath = Astro.url.pathname;
 <header class="site-header">
   <div class="container site-header__inner surface">
     <a class="brand" href="/" aria-label={site.name}>
-      <span class="brand__mark">
-        <svg viewBox="0 0 64 64" aria-hidden="true">
-          <circle cx="32" cy="32" r="30"></circle>
-          <path d="M18 38c8-17 28-17 28 0" />
-          <path d="M22 24h20" />
-        </svg>
+      <span class="brand__mark" aria-hidden="true">
+        <img src="/favicon.svg" alt="" />
       </span>
       <span class="brand__text">
         <strong>{site.shortName}</strong>
@@ -65,9 +61,9 @@ const currentPath = Astro.url.pathname;
     top: 0;
     z-index: 100;
     padding: 14px 0;
-    backdrop-filter: blur(24px);
-    background: linear-gradient(180deg, rgba(7, 7, 9, 0.82), rgba(7, 7, 9, 0.52));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    background: rgba(251, 246, 239, 0.74);
+    border-bottom: 1px solid rgba(146, 118, 82, 0.08);
   }
 
   .site-header__inner {
@@ -96,31 +92,30 @@ const currentPath = Astro.url.pathname;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(255, 140, 0, 0.22), rgba(255, 211, 77, 0.16));
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: 0 0 0 1px rgba(255, 140, 0, 0.06) inset, 0 16px 42px rgba(255, 140, 0, 0.12);
+    background: linear-gradient(135deg, rgba(239, 123, 18, 0.14), rgba(255, 180, 63, 0.12));
+    border: 1px solid rgba(239, 123, 18, 0.12);
+    box-shadow: 0 8px 24px rgba(239, 123, 18, 0.08);
+    overflow: hidden;
+    padding: 8px;
   }
 
-  .brand__mark svg {
-    width: 28px;
-    height: 28px;
-    stroke: #fff;
-    stroke-width: 2.2;
-    fill: none;
-    opacity: 0.96;
+  .brand__mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .brand__text {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    line-height: 1.1;
+    line-height: 1.05;
   }
 
   .brand__text strong {
     font-family: var(--font-head);
     font-size: 14px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
   }
 
   .brand__text span {
@@ -139,8 +134,8 @@ const currentPath = Astro.url.pathname;
     gap: 8px;
     padding: 8px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(239, 123, 18, 0.12);
+    background: rgba(255, 255, 255, 0.76);
     color: var(--muted);
     font-size: 11px;
     font-weight: 800;
@@ -154,7 +149,7 @@ const currentPath = Astro.url.pathname;
     height: 7px;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: 0 0 16px rgba(255, 211, 77, 0.55);
+    box-shadow: 0 0 16px rgba(239, 123, 18, 0.35);
   }
 
   .nav-toggle {
@@ -163,10 +158,10 @@ const currentPath = Astro.url.pathname;
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
-    color: #fff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(146, 118, 82, 0.12);
+    background: rgba(255, 255, 255, 0.84);
+    color: var(--text);
+    box-shadow: 0 10px 24px rgba(97, 64, 23, 0.06);
   }
 
   .nav-toggle span:not(.sr-only) {
@@ -196,9 +191,9 @@ const currentPath = Astro.url.pathname;
 
   .nav a:hover,
   .nav a.active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    background: rgba(239, 123, 18, 0.08);
+    border-color: rgba(239, 123, 18, 0.12);
     transform: translateY(-1px);
   }
 
