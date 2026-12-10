@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout title="Правила" description="Правила участия и работы пресс-центра.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <SectionTitle
+          eyebrow="Правила"
+          title="Правила участия"
+          description="Небольшой набор понятных правил для работы команды и заявок."
+        />
+
+        <article class="card prose">
+          <ul>
+            <li>Участие добровольное и бесплатное.</li>
+            <li>Нужно соблюдать дедлайны и редакционный стиль.</li>
+            <li>Материалы не публикуются без согласования с редакцией.</li>
+            <li>Уважение к команде и героям материалов обязательно.</li>
+            <li>Нельзя передавать внутренние материалы третьим лицам до публикации.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 900px; }
+  .prose ul { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.8; }
+</style>
