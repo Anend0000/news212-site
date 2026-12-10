@@ -1,0 +1,17 @@
+{
+  "name": "Новости 212",
+  "short_name": "Новости 212",
+  "description": "Пресс-центр школы 212",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0c",
+  "theme_color": "#ff8c00",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
