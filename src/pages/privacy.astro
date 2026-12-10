@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+---
+
+<BaseLayout title="Политика конфиденциальности" description="Политика конфиденциальности пресс-центра.">
+  <Navbar />
+  <main>
+    <section class="section">
+      <div class="container narrow">
+        <SectionTitle
+          eyebrow="Документ"
+          title="Политика конфиденциальности"
+          description="Короткий и понятный текст для сайта без лишней бюрократии."
+        />
+
+        <article class="card prose">
+          <p>Сайт может обрабатывать только те данные, которые пользователь сам отправляет в форме заявки.</p>
+          <p>Данные используются только для обратной связи по вопросам вступления в пресс-центр.</p>
+          <p>Мы не создаём личные кабинеты, не собираем пароли и не строим систему регистрации пользователей.</p>
+          <p>Если нужно, этот текст можно дополнить юридической версией под требования школы.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .narrow { max-width: 900px; }
+  .prose p { margin: 0 0 14px; color: var(--muted); line-height: 1.75; }
+  .prose p:last-child { margin-bottom: 0; }
+</style>
