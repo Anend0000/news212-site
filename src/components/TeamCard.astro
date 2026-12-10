@@ -1,0 +1,52 @@
+---
+import type { TeamMember } from '@/data/team';
+
+interface Props {
+  member: TeamMember;
+}
+
+const { member } = Astro.props as Props;
+---
+<article class="team card">
+  <img src={member.avatar} alt={member.name} loading="lazy" />
+  <div class="team__body">
+    <span>{member.role}</span>
+    <h3>{member.name}</h3>
+    <p>{member.bio}</p>
+  </div>
+</article>
+
+<style>
+  .team {
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .team img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .team__body {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .team__body span {
+    color: var(--accent-2);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .team__body p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>
