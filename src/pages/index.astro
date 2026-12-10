@@ -1,0 +1,323 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Navbar from '@/components/Navbar.astro';
+import Footer from '@/components/Footer.astro';
+import SectionTitle from '@/components/SectionTitle.astro';
+import NewsCard from '@/components/NewsCard.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import DirectionCard from '@/components/DirectionCard.astro';
+import TeamCard from '@/components/TeamCard.astro';
+import { featuredNews, news } from '@/data/news';
+import { directions } from '@/data/directions';
+import { projects } from '@/data/projects';
+import { team } from '@/data/team';
+import { site } from '@/data/site';
+---
+<BaseLayout title={site.name} description={site.description}>
+  <Navbar />
+
+  <main>
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="badge">Медиа-школа нового поколения</span>
+          <h1>Пресс-центр, который выглядит и работает как современный digital-бренд</h1>
+          <p>
+            Фото, видео, тексты, дизайн и проекты для школы №212 — в едином стиле,
+            без регистрации пользователей и без лишней бюрократии.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="/join/">Подать заявку</a>
+            <a class="button button--ghost" href="/about/">О проекте</a>
+          </div>
+          <div class="hero-stats surface">
+            <div><strong>5+</strong><span>направлений</span></div>
+            <div><strong>{news.length}</strong><span>материалов</span></div>
+            <div><strong>{team.length}</strong><span>ролей</span></div>
+          </div>
+        </div>
+
+        <div class="hero-panel surface">
+          <div class="hero-panel__top">
+            <span class="badge">Сейчас в работе</span>
+            <h2>Единый стиль для всей школьной медиа-команды</h2>
+            <p>
+              Тёмный фон, оранжевые акценты, стеклянные карточки и современная
+              типографика под ваш логотип.
+            </p>
+          </div>
+          <div class="hero-panel__list">
+            <div><span></span><p>Новости и репортажи</p></div>
+            <div><span></span><p>Фото- и видеоархив</p></div>
+            <div><span></span><p>Набор в команду</p></div>
+            <div><span></span><p>Документы и FAQ</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="О пресс-центре"
+          title="Что это за сайт"
+          description="Мы собрали пространство, где можно показать школу как живой медиа-проект, а не как набор разрозненных постов и кнопок."
+        />
+
+        <div class="grid grid-3">
+          <article class="card">
+            <h3>Единый бренд</h3>
+            <p>Вся подача держится на одной палитре, одной сетке и понятных повторяемых компонентах.</p>
+          </article>
+          <article class="card">
+            <h3>Без регистрации</h3>
+            <p>Заявка на вступление отправляется сразу в Telegram — без логинов, паролей и базы пользователей.</p>
+          </article>
+          <article class="card">
+            <h3>Готов к росту</h3>
+            <p>Сайт легко расширять новыми страницами, разделами и контентом без переделки архитектуры.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Направления"
+          title="Что делает команда"
+          description="Каждое направление оформлено как отдельный блок и легко масштабируется под новые задачи."
+        />
+        <div class="grid grid-3">
+          {directions.slice(0, 6).map((direction) => <DirectionCard direction={direction} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Новости"
+          title="Последние материалы"
+          description="Небольшая редакционная лента: всё самое важное, красиво разложенное по карточкам."
+        />
+        <div class="grid grid-3">
+          {featuredNews.map((post) => <NewsCard post={post} />)}
+        </div>
+        <div class="section-more">
+          <a class="button button--ghost" href="/news/">Смотреть все новости</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Проекты"
+          title="Что уже можно показать"
+          description="Портфолио и проекты работают как витрина: они сразу объясняют, чем занимается пресс-центр."
+        />
+        <div class="grid grid-4">
+          {projects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <SectionTitle
+          eyebrow="Команда"
+          title="Кто делает контент"
+          description="Без перегруза, но с понятными ролями: у каждого в команде есть своя зона ответственности."
+        />
+        <div class="grid grid-3">
+          {team.map((member) => <TeamCard member={member} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cta surface">
+        <div>
+          <span class="badge">Набор открыт</span>
+          <h2>Хочешь попасть в пресс-центр?</h2>
+          <p>Оставь заявку, и она сразу прилетит в Telegram без регистрации на сайте.</p>
+        </div>
+        <a class="button button--primary" href="/join/">Подать заявку</a>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .hero-copy,
+  .hero-panel {
+    border-radius: var(--radius-xl);
+    padding: clamp(24px, 4vw, 42px);
+  }
+
+  .hero-copy {
+    display: grid;
+    align-content: center;
+    gap: 18px;
+    min-height: 680px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: clamp(42px, 5.8vw, 84px);
+    line-height: 0.97;
+    letter-spacing: -0.05em;
+    max-width: 11ch;
+  }
+
+  .hero p {
+    margin: 0;
+    max-width: 700px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 20px;
+    border-radius: 24px;
+    margin-top: 10px;
+  }
+
+  .hero-stats div {
+    display: grid;
+    gap: 4px;
+    padding: 4px 2px;
+  }
+
+  .hero-stats strong {
+    font-family: var(--font-head);
+    font-size: 32px;
+    line-height: 1;
+  }
+
+  .hero-stats span {
+    color: var(--muted);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-panel {
+    display: grid;
+    align-content: space-between;
+    min-height: 680px;
+    background:
+      radial-gradient(circle at top right, rgba(255, 140, 0, 0.14), transparent 30%),
+      rgba(255, 255, 255, 0.04);
+  }
+
+  .hero-panel__top {
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero-panel__top h2 {
+    margin: 0;
+    font-family: var(--font-head);
+    font-size: clamp(28px, 4vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+  .hero-panel__top p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .hero-panel__list {
+    display: grid;
+    gap: 12px;
+  }
+
+  .hero-panel__list div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .hero-panel__list span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.5);
+  }
+
+  .hero-panel__list p {
+    margin: 0;
+    color: #fff;
+    font-weight: 700;
+  }
+
+  .section-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+  }
+
+  .cta h2 {
+    margin: 10px 0 8px;
+    font-family: var(--font-head);
+    font-size: clamp(28px, 4vw, 44px);
+  }
+
+  .cta p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 980px) {
+    .hero-grid,
+    .cta {
+      grid-template-columns: 1fr;
+      display: grid;
+    }
+
+    .hero-copy,
+    .hero-panel {
+      min-height: auto;
+    }
+  }
+</style>
