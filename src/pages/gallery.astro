@@ -6,22 +6,25 @@ import SectionTitle from '@/components/SectionTitle.astro';
 import { gallery } from '@/data/gallery';
 ---
 
-<BaseLayout title="Галерея" description="Фотоархив и визуальные подборки пресс-центра.">
+<BaseLayout title="Галерея" description="Визуальные подборки и стилистические блоки пресс-центра.">
   <Navbar />
   <main>
     <section class="section">
       <div class="container">
         <SectionTitle
           eyebrow="Галерея"
-          title="Фотоархив"
-          description="Здесь можно показывать лучшие съёмки, подборки и визуальные отчёты по событиям."
+          title="Визуальные блоки"
+          description="Вместо фотоархива здесь — аккуратные брендовые карточки, которые поддерживают стиль сайта и не перегружают его."
         />
 
         <div class="grid gallery-grid">
           {gallery.map((item) => (
             <article class="card gallery-card">
-              <img src={item.image} alt={item.title} loading="lazy" />
-              <div>
+              <div class="gallery-card__art">
+                <div class="gallery-card__ring"></div>
+                <div class="gallery-card__core"></div>
+              </div>
+              <div class="gallery-card__body">
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </div>
@@ -44,20 +47,51 @@ import { gallery } from '@/data/gallery';
     overflow: hidden;
   }
 
-  .gallery-card img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    display: block;
+  .gallery-card__art {
+    position: relative;
+    min-height: 220px;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(239, 123, 18, 0.16), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(255, 180, 63, 0.18), transparent 26%),
+      linear-gradient(135deg, rgba(255, 250, 243, 0.96), rgba(255, 244, 228, 0.92));
+    border-bottom: 1px solid rgba(146, 118, 82, 0.1);
   }
 
-  .gallery-card div {
+  .gallery-card__ring,
+  .gallery-card__core {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .gallery-card__ring {
+    width: 168px;
+    height: 168px;
+    border: 10px solid rgba(239, 123, 18, 0.7);
+    background: rgba(255, 255, 255, 0.52);
+  }
+
+  .gallery-card__core {
+    width: 92px;
+    height: 92px;
+    background: conic-gradient(from 50deg, #ef7b12, #ffcb33, #ef7b12, #ffdf92, #ef7b12);
+    box-shadow: inset 0 0 0 10px rgba(255, 250, 243, 0.96);
+  }
+
+  .gallery-card__body {
     padding: 20px;
+    display: grid;
+    gap: 10px;
   }
 
   .gallery-card p {
     color: var(--muted);
-    line-height: 1.6;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .gallery-card h3 {
     margin: 0;
   }
 
