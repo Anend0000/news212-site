@@ -17,22 +17,26 @@ import { site } from '@/data/site';
           description="Основной способ связи — через форму вступления. Здесь можно оставить адреса и площадки проекта."
         />
 
-        <div class="grid grid-2">
-          <article class="card">
-            <h3>Школа</h3>
-            <p>{site.address}</p>
+        <div class="grid grid-2 contact-grid">
+          <article class="card contact-card">
+            <span class="contact-card__label">Школа</span>
+            <h3>{site.address}</h3>
+            <p>Основная точка проекта и место работы пресс-центра.</p>
           </article>
-          <article class="card">
-            <h3>Почта</h3>
-            <p>{site.email}</p>
+          <article class="card contact-card">
+            <span class="contact-card__label">Почта</span>
+            <h3>{site.email}</h3>
+            <p>Для коротких сообщений и официальных запросов.</p>
           </article>
-          <article class="card">
-            <h3>Telegram</h3>
-            <p>{site.telegram}</p>
+          <article class="card contact-card">
+            <span class="contact-card__label">Telegram</span>
+            <h3>{site.telegram}</h3>
+            <p>Туда проще всего отправлять заявки и вопросы.</p>
           </article>
-          <article class="card">
-            <h3>Вступление</h3>
-            <p>Перейди в раздел заявки и отправь форму без регистрации.</p>
+          <article class="card contact-card contact-card--cta">
+            <span class="contact-card__label">Вступление</span>
+            <h3>Перейти к заявке</h3>
+            <p>Заполни форму без регистрации и отправь её прямо в Telegram.</p>
             <a class="button button--ghost" href="/join/">Подать заявку</a>
           </article>
         </div>
@@ -41,3 +45,37 @@ import { site } from '@/data/site';
   </main>
   <Footer />
 </BaseLayout>
+
+<style>
+  .contact-card {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    min-height: 100%;
+  }
+
+  .contact-card__label {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .contact-card h3 {
+    margin: 0;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.15;
+  }
+
+  .contact-card--cta {
+    background:
+      radial-gradient(circle at top right, rgba(239, 123, 18, 0.12), transparent 30%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 248, 239, 0.94));
+  }
+
+  .contact-card p {
+    color: var(--muted);
+    line-height: 1.7;
+  }
+</style>
