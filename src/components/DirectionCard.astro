@@ -1,0 +1,53 @@
+---
+import type { Direction } from '@/data/directions';
+
+interface Props {
+  direction: Direction;
+}
+
+const { direction } = Astro.props as Props;
+---
+<article class="direction card">
+  <div class="direction__icon">{direction.icon[0].toUpperCase()}</div>
+  <h3>{direction.title}</h3>
+  <p>{direction.description}</p>
+  <div class="direction__tags">
+    {direction.points.map((point) => <span>{point}</span>)}
+  </div>
+</article>
+
+<style>
+  .direction {
+    display: grid;
+    gap: 16px;
+  }
+
+  .direction__icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.16), rgba(255, 215, 0, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .direction__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .direction__tags span {
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--muted);
+    font-size: 12px;
+  }
+</style>
